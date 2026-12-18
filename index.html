@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudentHub | JavaScript Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">S</span><span>StudentHub</span></div>
+    <p class="side-label">WORKSPACE</p>
+    <a class="nav-link active" href="#overview">▦ <span>Overview</span></a>
+    <a class="nav-link" href="#students">♙ <span>Students</span></a>
+    <a class="nav-link" href="#reports">▤ <span>Reports</span></a>
+    <div class="sidebar-bottom">
+      <div class="help-card"><strong>Need help?</strong><p>Contact the system administrator for support.</p><button type="button">Get support</button></div>
+      <div class="profile"><div class="avatar">CW</div><div><strong>John Wanjiru</strong><small>Administrator</small></div><span class="dots">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main-content" id="overview">
+    <header class="topbar">
+      <div><span class="eyebrow">MONDAY, 16 DECEMBER 2026</span><h1>Dashboard overview</h1></div>
+      <div class="top-actions"><button class="icon-btn" aria-label="Notifications">♧<i></i></button><div class="top-avatar">JW</div></div>
+    </header>
+
+    <section class="welcome">
+      <div><p class="eyebrow light">STUDENT MANAGEMENT</p><h2>Good morning, John 👋</h2><p>Here’s what is happening in your institution today.</p></div>
+      <div class="welcome-mark">S</div>
+    </section>
+
+    <section class="stats-grid" aria-label="Student statistics">
+      <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon blue">♙</span></div><strong id="totalStudents">--</strong><small class="positive">↑ 12% <span>from last month</span></small></article>
+      <article class="stat-card"><div class="stat-top"><span>Active students</span><span class="stat-icon green">✓</span></div><strong id="activeStudents">--</strong><small class="positive">↑ 8% <span>from last month</span></small></article>
+      <article class="stat-card"><div class="stat-top"><span>Pending fees</span><span class="stat-icon orange">¤</span></div><strong id="pendingFees">--</strong><small class="muted">Across all courses</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Courses offered</span><span class="stat-icon purple">▤</span></div><strong id="courseCount">--</strong><small class="muted">Currently available</small></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel students-panel" id="students">
+        <div class="panel-heading"><div><h3>Recent students</h3><p>Manage and review student records</p></div><button class="primary-btn" id="addStudentBtn">＋ Add student</button></div>
+        <div class="toolbar"><label class="search-box">⌕ <input id="searchInput" type="search" placeholder="Search by name or course..."></label><select id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option value="Active">Active</option><option value="Pending">Pending</option><option value="Inactive">Inactive</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>COURSE</th><th>STATUS</th><th>FEES BALANCE</th><th>ACTION</th></tr></thead><tbody id="studentTableBody"></tbody></table></div>
+        <div class="table-footer"><span id="resultCount">Loading records...</span><div><button class="page-btn" id="previousBtn">‹</button><button class="page-btn current" id="nextBtn">›</button></div></div>
+      </article>
+
+      <article class="panel activity-panel" id="reports">
+        <div class="panel-heading"><div><h3>Quick insights</h3><p>Student activity summary</p></div><span class="more">•••</span></div>
+        <div class="insight"><div class="insight-icon blue">♙</div><div><strong id="newThisMonth">--</strong><span>New registrations</span></div><b class="positive">+15%</b></div>
+        <div class="insight"><div class="insight-icon green">✓</div><div><strong id="feeCleared">--</strong><span>Fees fully cleared</span></div></div>
+        <div class="insight"><div class="insight-icon orange">◷</div><div><strong id="followUps">--</strong><span>Students to follow up</span></div></div>
+        <div class="notice"><strong>Administrator note</strong><p>Remember to review pending fee balances before the end of the semester.</p></div>
+      </article>
+    </section>
+    <footer>© 2026 StudentHub. Student Management System.</footer>
+  </main>
+
+  <!-- Student form: students should implement opening, validation and saving with JavaScript. -->
+  <dialog id="studentDialog">
+    <form method="dialog" id="studentForm">
+      <div class="dialog-heading"><div><h3>Add a student</h3><p>Enter the student's details below.</p></div><button class="close-btn" value="cancel" aria-label="Close">×</button></div>
+      <label>Full name<input id="studentName" type="text" placeholder="e.g. Amina Hassan"></label>
+      <label>Email address<input id="studentEmail" type="email" placeholder="amina@example.com"></label>
+      <label>Course<select id="studentCourse"><option value="">Select course</option><option>Web Development</option><option>Data Analytics</option><option>Graphic Design</option><option>Cyber Security</option></select></label>
+      <label>Initial fee balance (KES)<input id="studentBalance" type="number" min="0" placeholder="0"></label>
+      <div class="dialog-actions"><button class="secondary-btn" value="cancel">Cancel</button><button class="primary-btn" id="saveStudentBtn" value="default">Save student</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
